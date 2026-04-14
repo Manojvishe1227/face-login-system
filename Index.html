@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"
+    />
+    <link rel="stylesheet" href="style.css" />
+
+    <!-- Face API -->
+    <script defer src="https://cdn.jsdelivr.net/npm/face-api.js"></script>
+
+    <title>Face Login</title>
+  </head>
+
+  <body>
+    <div class="container" id="container">
+      <!-- 🔹 SIGN UP -->
+      <div class="form-container sign-up">
+        <form>
+          <h1>Create Account</h1>
+
+          <!-- <div class="social-icons">
+            <a href="#" class="icon"
+              ><i class="fa-brands fa-google-plus-g"></i
+            ></a>
+            <a href="#" class="icon"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" class="icon"><i class="fa-brands fa-github"></i></a>
+            <a href="#" class="icon"
+              ><i class="fa-brands fa-linkedin-in"></i
+            ></a>
+          </div> -->
+
+          <span>Register using face recognition</span>
+
+          <input
+            type="text"
+            id="registerUsername"
+            placeholder="Enter Username"
+          />
+          <small id="registerError" class="error"></small>
+
+          <!-- Camera -->
+          <div class="video-wrapper">
+            <video id="videoRegister" autoplay muted playsinline></video>
+            <canvas id="canvasRegister"></canvas>
+          </div>
+
+          <button type="button" id="registerBtnAction" onclick="registerFace()">
+            Register Face
+          </button>
+
+          <p id="registerStatus"></p>
+        </form>
+      </div>
+
+      <!-- 🔹 SIGN IN -->
+      <div class="form-container sign-in">
+        <form>
+          <h1>Sign In</h1>
+
+          <!-- <div class="social-icons">
+            <a href="#" class="icon"
+              ><i class="fa-brands fa-google-plus-g"></i
+            ></a>
+            <a href="#" class="icon"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" class="icon"><i class="fa-brands fa-github"></i></a>
+            <a href="#" class="icon"
+              ><i class="fa-brands fa-linkedin-in"></i
+            ></a>
+          </div> -->
+
+          <span>Login using your face</span>
+
+          <input type="text" id="loginUsername" placeholder="Enter Username" />
+          <small id="loginError" class="error"></small>
+
+          <!-- Camera -->
+          <div class="video-wrapper">
+            <video id="videoLogin" autoplay muted playsinline></video>
+            <canvas id="canvasLogin"></canvas>
+          </div>
+
+          <a href="#">Face login enabled</a>
+
+          <button type="button" id="loginBtnAction" onclick="loginFace()">
+            Login with Face
+          </button>
+
+          <p id="loginStatus"></p>
+        </form>
+      </div>
+
+      <!-- 🔹 TOGGLE PANEL (UNCHANGED) -->
+      <div class="toggle-container">
+        <div class="toggle">
+          <div class="toggle-panel toggle-left">
+            <h1>Welcome Back!</h1>
+            <p>Use your face to login</p>
+            <button class="hidden" id="login">Sign In</button>
+          </div>
+          <div class="toggle-panel toggle-right">
+            <h1>Hello, Friend!</h1>
+            <p>Register your face for secure access</p>
+            <button class="hidden" id="register">Sign Up</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"
+    ></script>
+    <script defer src="main.js"></script>
+  </body>
+</html>
