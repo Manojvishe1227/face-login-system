@@ -260,3 +260,111 @@ canvas {
   top: 0;
   left: 0;
 }
+
+/* ================= MOBILE RESPONSIVE ================= */
+/* Mobile view adjustments */
+@media (max-width: 768px) {
+  body {
+    padding: 0 10px;
+  }
+  .container {
+    width: 100%;
+    min-height: 80vh;
+    border-radius: 0;
+    overflow: visible;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .form-container {
+    position: relative;
+    width: 100%;
+    height: auto;
+    left: 0;
+    transform: none !important;
+  }
+
+  .sign-in,
+  .sign-up {
+    width: 100%;
+    position: relative;
+    left: 0;
+    transform: none !important;
+    top: 50%;
+    min-height: 50%;
+    opacity: 1;
+  }
+
+  /* Default: show sign-in with toggle-left above */
+  .sign-in {
+    visibility: visible;
+  }
+  .sign-up {
+    visibility: hidden;
+    order: 2;
+  }
+
+  .container.active .sign-in {
+    visibility: hidden;
+    order: 2;
+  }
+  .container.active .sign-up {
+    visibility: visible;
+    position: absolute;
+    top: 10%;
+  }
+
+  /* Toggle container becomes vertical */
+  .toggle-container {
+    position: absolute;
+    width: 100%;
+    height: 40%;
+    transform: none !important;
+    display: flex;
+    flex-direction: column;
+    left: 0;
+    border-radius: 0 0 100px 100px;
+  }
+
+  .toggle {
+    width: 100%;
+    left: 0;
+    transform: none !important;
+    background: linear-gradient(to right, #5c6bc0, #2da0a8);
+    min-height: 222%;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .toggle-panel {
+    width: 100%;
+    height: 50%;
+    position: relative;
+    transform: none !important;
+    padding: 20px;
+  }
+
+  /* Place toggle-left above sign-in */
+  .toggle-left {
+    order: 2; /* moves it before the form */
+  }
+
+  /* Place toggle-right below sign-up */
+  .toggle-right {
+    order: 1; /* moves it after the form */
+  }
+
+  .container.active .toggle-container {
+    border-radius: 100px 100px 0 0;
+    top: 60%;
+  }
+
+  .container.active .toggle-left {
+    order: 1;
+  }
+
+  .container.active .toggle-right {
+    order: 1;
+  }
+}
